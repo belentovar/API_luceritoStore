@@ -29,6 +29,8 @@ builder.Services.AddScoped<CarritoService>();
 builder.Services.AddScoped<ProductoService>();
 builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<VentaService>();
+builder.Services.AddScoped<ProvinciaService>();
+builder.Services.AddScoped<CategoriaService>();
 
 
 // Estos 2 son para el Swagger (página web que .NET te genera sola)

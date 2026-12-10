@@ -36,6 +36,23 @@ namespace API_luceritoStore.Data
             }
         }
 
+        public bool ExisteCategoriaPorNombre(string nombre)
+        {
+            string consulta = "SELECT TOP 1 1 FROM CategoriaProductos WHERE nombreCategoria = @nombre";
+            SqlConnection conexion = acceso.ObtenerConexion();
+
+            try
+            {
+                SqlCommand sqlCommand = new SqlCommand(consulta, conexion);
+                sqlCommand.Parameters.AddWithValue("@nombre", nombre);
+                return sqlCommand.ExecuteScalar() != null;
+            }
+            finally
+            {
+                acceso.CerrarConexion(conexion);
+            }
+        }
+
         public List<CategoriaProducto> listarCategorias()
         {
             string consulta = "SELECT idCategoria, nombreCategoria, activo FROM CategoriaProductos WHERE activo = 1";
